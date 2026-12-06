@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="액면금액과 실제 매수가격, 표면금리로 단일 채권의 세전 이자·예상 세금·세후 총수령액을 계산하세요. 입력값은 기기 밖으로 전송하지 않습니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="채권 세후수익 계산기 — 채권온도">
+  <meta property="og:description" content="단일 채권을 만기까지 보유할 때 예상 이자와 세후수익을 확인하세요.">
+  <meta property="og:url" content="https://twinlabs.studio/bond-temperature/calculator.html">
+  <meta property="og:image" content="https://twinlabs.studio/bond-temperature/assets/app-icon.png">
+  <link rel="canonical" href="https://twinlabs.studio/bond-temperature/calculator.html">
+  <link rel="icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="calculator.css">
+  <script src="calculator.js" defer></script>
+  <title>채권 세후수익 계산기 — 채권온도</title>
+</head>
+<body>
+<header><a href="./"><img src="assets/app-icon.png" width="40" height="40" alt="">채권온도</a></header>
+<main>
+  <p class="eyebrow">설치 없이 먼저 계산해 보세요</p>
+  <h1>채권 세후수익 계산기</h1>
+  <p class="intro">한 종목을 직접 매수해 만기까지 보유할 때의 단순 추정입니다. 대한민국 거주 개인의 일반 과세계좌·원화 고정금리 일반 이표채·액면 만기일시상환을 가정합니다. 실시간 시세는 사용하지 않습니다.</p>
+  <p class="intro">입력값은 브라우저 안에서만 계산하며 저장하거나 전송하지 않습니다. 아래 값은 설명을 위한 기본 예시이며 추천 조건이 아닙니다.</p>
+  <div class="layout">
+    <form id="bond-form" class="card">
+      <h2>매수 조건</h2>
+      <div class="fields">
+        <label for="face">보유 액면금액 (원)<input id="face" type="number" inputmode="numeric" min="1" max="1000000000000" step="1" value="1000000" required aria-describedby="face-help"><small id="face-help">만기에 상환받을 원금 · 기본 100만 원</small></label>
+        <label for="price">실제 매수금액 (원)<input id="price" type="number" inputmode="numeric" min="1" max="1000000000000" step="1" value="980000" required aria-describedby="price-help"><small id="price-help">액면과 구분 · 기본 98만 원, 수수료 제외</small></label>
+        <label for="coupon">연 표면금리 (%)<input id="coupon" type="number" inputmode="decimal" min="0" max="100" step="any" value="4" required><small>액면 기준 쿠폰금리 · 기본 4%</small></label>
+        <label for="months">만기까지 기간 (개월)<input id="months" type="number" inputmode="numeric" min="1" max="600" step="1" value="12" required aria-describedby="period-help"><small id="period-help">기본 12개월 · 지급주기의 정수 배</small></label>
+        <label for="frequency">이자 지급주기<select id="frequency"><option value="1">12개월마다 (연 1회)</option><option value="2" selected>6개월마다 (연 2회)</option><option value="4">3개월마다 (연 4회)</option><option value="12">1개월마다 (연 12회)</option></select></label>
+        <label for="tax">이자 적용세율 (%)<input id="tax" type="number" inputmode="decimal" min="0" max="100" step="any" value="15.4" required aria-describedby="tax-help"><small id="tax-help">기본 15.4% = 소득세 14% + 지방소득세 1.4% 가정 · 수정 가능</small></label>
+      </div>
+      <p class="muted">매수일이 이자지급일이고, 다음 이자는 한 지급주기 뒤에 전액 수령한다고 가정합니다. 예: 6개월 지급이면 기간은 6, 12, 18개월처럼 입력하세요.</p>
+      <button type="submit" disabled>세후수익 추정하기</button>
+      <p id="calc-error" role="alert" tabindex="-1"></p>
+      <noscript><p>계산하려면 JavaScript를 켜 주세요. 입력값은 외부로 전송되지 않습니다.</p></noscript>
+    </form>
+    <div>
+      <section id="calc-result" class="card" tabindex="-1" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">예상 세후 손익</h2>
+        <p class="total" data-value="profit"></p>
+        <p>세후 총 투자수익률 <strong data-value="netReturn"></strong><small>보유기간 전체 기준 · 연환산·IRR이 아닙니다.</small></p>
+        <dl>
+          <div><dt>이자 지급횟수</dt><dd data-value="periods"></dd></div>
+          <div><dt>회당 세전 이자</dt><dd data-value="periodic"></dd></div>
+          <div><dt>세전 쿠폰이자 합계</dt><dd data-value="interest"></dd></div>
+          <div><dt>예상 이자 세금</dt><dd data-value="estimatedTax"></dd></div>
+          <div><dt>세후 쿠폰이자 합계</dt><dd data-value="netInterest"></dd></div>
+          <div><dt>만기 상환 손익</dt><dd data-value="redemption"></dd></div>
+          <div><dt>세후 총수령액</dt><dd data-value="receipts"></dd></div>
+        </dl>
+        <p class="muted">총수령액은 만기 액면원금 + 보유 중 세후 이자 합계입니다. 세후 손익은 총수령액 − 매수금액입니다. 중간 계산은 반올림하지 않고 표시만 원 단위 반올림합니다.</p>
+        <h2>앱에서 저장하고 비교하세요</h2>
+        <p class="muted">수익률로 이론 매수가격을 계산하고, 후보를 기기에 보관해 나란히 비교할 수 있습니다.</p>
+        <div class="stores">
+          <a id="calc-ios" class="store" href="https://apps.apple.com/kr/app/%EC%B1%84%EA%B6%8C%EC%98%A8%EB%8F%84-%EC%B1%84%EA%B6%8C-%EA%B3%84%EC%82%B0%EA%B8%B0/id6814157574?pt=127521610&amp;ct=bond_web_calc&amp;mt=8" rel="noreferrer">App Store에서 받기</a>
+          <a id="calc-android" class="store" href="https://play.google.com/store/apps/details?id=studio.twinlabs.bondtemperature&amp;referrer=utm_source%3Dtwinlabs_web%26utm_medium%3Dreferral%26utm_campaign%3Dbond_web_calc&amp;utm_source=twinlabs_web&amp;utm_medium=referral&amp;utm_campaign=bond_web_calc" rel="noreferrer">Google Play에서 받기</a>
+        </div>
+      </section>
+      <section class="card" style="margin-top:24px">
+        <h2>예시로 계산을 확인하세요</h2>
+        <p>기본값: 액면 100만 원, 매수 98만 원, 연 4%, 12개월, 6개월마다, 세율 15.4%.</p>
+        <p>세전 이자 40,000원 − 세금 6,160원 = 세후 이자 33,840원. 총수령액 1,033,840원, 세후 손익 <strong>53,840원 (5.49%)</strong>입니다.</p>
+        <p class="muted">같은 조건에서 매수금액이 110만 원이면 세후 손익은 −66,160원 (−6.01%)입니다. 이자를 받아도 할증 매수로 손실이 날 수 있습니다.</p>
+      </section>
+    </div>
+  </div>
+  <section class="card">
+    <h2>계산 범위와 주의사항</h2>
+    <p class="muted">기본세율 참고: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7914&amp;mi=6478" rel="noreferrer">국세청 금융(이자·배당)소득 안내</a>. 이 계산기의 세율은 예시 가정입니다.</p>
+    <p>세금은 쿠폰이자에만 입력 세율을 적용합니다. 유통시장의 가격 차이로 발생한 상환 손익에 별도 과세하지 않는 일반 이표채 가정입니다. 발행할인액·상환할증금은 반영하지 않습니다.</p>
+    <p>경과이자, 실제 이표일·일수계산, 거래단위, 지급 건별 세금 절사, 수수료, 중도매도, 재투자, 신용위험·부도, 금융소득 종합과세, 비과세·절세계좌는 반영하지 않습니다. 할인채·복리채·해외채·영구채·후순위채·옵션부·변동금리채에는 사용할 수 없습니다.</p>
+    <p>실제 세금은 상품과 개인 상황에 따라 달라집니다. 세율 변경만으로 다른 과세 체계를 재현할 수 없습니다. 결과는 투자 자문이나 원금 보장이 아니며 실제 거래 전 증권사 상품설명서와 예상 수령액을 확인하세요.</p>
+    <details><summary>계산식과 앱과의 차이</summary><p>회당 이자 = 액면 × 연 표면금리 ÷ 연 지급횟수. 전체 이자 = 회당 이자 × 지급횟수. 세금 = 전체 이자 × 적용세율. 웹은 입력한 실제 매수금액을 사용하고 정수 지급회차만 허용합니다. 앱은 매도수익률로 이론 가격과 액면을 역산하고 날짜 차이 ÷ 365 × 지급횟수를 정수 회차로 반올림하므로 입력 방식에 따라 결과가 다를 수 있습니다.</p></details>
+  </section>
+</main>
+<footer><a href="./">채권온도 소개</a> · <a href="support.html">지원 및 문의</a> · <a href="privacy-policy.html">개인정보처리방침</a><p>© 2026 TwinLabs · 채권온도</p></footer>
+</body>
+</html>
