@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Secondary Camera Privacy Policy | TwinLabs</title>
+<meta name="description" content="How Secondary Camera handles on-device items, permissions, sharing, deletion, Google SDK information and support inquiries." />
+<link rel="canonical" href="https://twinlabs.studio/secondary-camera/en/privacy-policy.html" />
+<link rel="alternate" hreflang="ko" href="https://twinlabs.studio/secondary-camera/privacy-policy.html" />
+<link rel="alternate" hreflang="en" href="https://twinlabs.studio/secondary-camera/en/privacy-policy.html" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="TwinLabs" />
+<meta property="og:title" content="Secondary Camera Privacy Policy" />
+<meta property="og:description" content="On-device items, permissions, sharing, deletion, Google SDK information and support inquiries." />
+<meta property="og:url" content="https://twinlabs.studio/secondary-camera/en/privacy-policy.html" />
+<link rel="stylesheet" href="/secondary-camera/style.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="/">TwinLabs · Secondary Camera</a><nav aria-label="Main navigation"><a href="support.html">Support</a><a href="privacy-policy.html">Privacy Policy</a><a href="../privacy-policy.html" lang="ko" hreflang="ko">한국어</a></nav></header>
+<main id="main" class="prose"><h1>Secondary Camera Privacy Policy</h1>
+<p>This policy explains information handling and user choices in Secondary Camera, provided by TwinLabs. Written and last updated: December 18, 2026.</p>
+<p>This policy applies to the iOS and Android apps. The new advertising privacy choice behavior below applies to iOS app version 1.17.1 and later, and Android app version 1.2.1 and later. Earlier installed versions may behave differently or offer different menus; please check your installed version. Differences in permissions, storage and sharing are described below.</p>
+<section>
+<h2>1. Information stored on your device and its purposes</h2>
+<p>The app stores photos, videos and their recorded audio, thumbnails, capture and saved dates, media types, folder names and references, temporary expiration and Trash status in app-specific storage. The default capture destination and capture-success haptic preference are stored in the device's app settings. This information supports capture, organization, playback, sharing, copy creation and deletion. Captured originals may contain device and capture metadata.</p>
+<p>There are no app accounts or app-operated media upload or cloud sync servers. The app code does not pass media, files, EXIF data, folder names or notes to the advertising SDK.</p>
+</section>
+<section>
+<h2>2. Device permissions and withdrawal</h2>
+<p>Camera permission is used to capture photos and videos. Microphone permission is used to record actual audio in videos. The current version does not start video recording without microphone permission. On iOS, deny or revoke permissions in Settings → Secondary Camera or Privacy &amp; Security; the corresponding capture functions will be limited.</p>
+<p>On Android, deny or revoke camera and microphone permissions in system Settings → Apps → Secondary Camera → Permissions. Paths vary by device and Android version, and the corresponding capture functions will be limited. Internet and network state permissions support advertising and consent SDK communication.</p>
+<p>On iOS, choosing Save to Photos requests add-only photo permission. Saving to the dedicated album requests photo read and write permission to find the app-created album and add copies. The app does not browse other photos or user albums. It checks results using identifiers returned for its own album and save requests. Denying permission leaves originals in the app library unchanged.</p>
+<p>The app does not request location permission or directly collect GPS data. The advertising SDK may infer approximate location from IP addresses. On iOS, the app checks UMP privacy choices before requesting native App Tracking Transparency (ATT) permission. If you decline consent to Google personalized ads in the EEA, UK or Switzerland, the ATT prompt is not shown. Personalized advertising is possible only after you allow native ATT, subject also to your other privacy choices and applicable restrictions. When UMP permits ad requests and ATT is authorized, the app uses Google’s default treatment; otherwise it disables personalization through the publisher privacy personalization setting (PPT). Ads are not requested when ad request conditions are not met. Permission does not guarantee personalized ads.</p>
+</section>
+<section>
+<h2>3. Sharing, PDFs and timestamp copies</h2>
+<p>Originals are not automatically saved to Photos. On iOS, the app passes temporary byte copies of selected originals or an on-device PDF to the iOS share sheet. PDFs include photos only, one per page, and exclude videos. The timestamp feature uses the EXIF capture time or the app's saved time after you review the time source, and stores a separate JPEG in the library. Originals are unchanged.</p>
+<p>Save to Photos on iOS saves copies of selected photos only, excluding videos. You can choose the general Photos library or the app-created dedicated album named ‘세컨 카메라’. Copies may include original metadata and are subject to system sync settings such as iCloud Photos. Deleting the app's originals or uninstalling the app does not delete Photos copies. To prevent duplicates, the app records request identifiers, the app-created album identifier, identifiers of items in pending saves and recent save results on your device.</p>
+<p>On Android, the app passes copies of selected files or an on-device PDF to the system share screen, granting the selected destination temporary URI read permission. Originals are stored in app-specific storage by default. If you choose and confirm Save to gallery, selected photos only are copied through MediaStore to Pictures/세컨 카메라; videos are excluded. Copies may include original EXIF data and are subject to gallery and cloud sync settings and the relevant service's policies. Gallery copies are not deleted when you delete originals in the app or uninstall the app.</p>
+<p>If you select another app, Photos, Files or a cloud service in the share sheet, items are transferred or saved to that destination under its permissions and policies. Shared originals may include their content and metadata.</p>
+<p>On iOS, standard sharing temporary folders are cleaned up when the system calls back with sharing completion or cancellation. Temporary PDFs are cleaned up after sharing completion, cancellation or sheet dismissal; files left by interrupted PDF tasks are cleaned up when the next PDF is generated. Copies saved elsewhere must be managed at their destination and are not deleted by deleting items in the app or uninstalling it.</p>
+<p>Android sharing and PDF copies are kept in cache. The next export operation cleans up copies more than a day old. This is not immediate deletion after sharing or deletion at exactly 24 hours.</p>
+</section>
+<section>
+<h2>4. Retention, deletion and backup</h2>
+<p>Items in permanent folders are kept until you delete them. Items in Temporary · 24 hours move to Trash on the next library read after expiration. Trash does not automatically delete items permanently. Confirming permanent deletion in Trash removes the corresponding originals and related entries from app storage. Deleting a folder moves its contents to another permanent folder and is different from deleting originals.</p>
+<p>The app sets the iOS backup-exclusion attribute on the Vault folder containing originals, thumbnails and folder information. This does not guarantee that all data outside that scope, such as app settings, is excluded from backup. System backups and external copies are managed by iOS and the relevant services. There is no in-app backup or restore feature. Uninstalling the app may cause loss of app-specific items.</p>
+<p>On Android, the app is configured to exclude app-specific originals and settings from cloud backup and device transfer. Explicitly exported gallery and shared copies must be managed separately.</p>
+</section>
+<section>
+<h2>5. Google advertising and consent SDK information handling</h2>
+<p>The library's ad area uses the Google Mobile Ads SDK. Ad requests may involve network communication and processing of some device information. Privacy choices use Google's User Messaging Platform (UMP). Through ad requests and SDK communication, Google SDKs may collect and transmit advertising identifiers and interactions such as app launches, taps and ad views for permitted ad personalization and advertising measurement.</p>
+<p>Google Mobile Ads may process approximate location, including location derived from IP addresses, device identifiers, advertising information, app interactions, and diagnostic information such as crashes and performance for ad delivery and measurement, analytics and SDK operation. UMP may process approximate location, performance and interaction information to operate privacy choices. Information may be sent to Google through SDK communication and may be processed on Google's servers abroad.</p>
+<p>On Android, Google Mobile Ads may automatically collect and share IP addresses, interactions such as app launches, taps and video views, diagnostic information such as crashes and performance, and device or account identifiers such as Android advertising IDs and app set IDs for advertising, analytics and fraud prevention. IP addresses may be used to infer approximate location. Android advertising ID controls let you reset or delete the advertising ID; available controls vary by system version. The app code does not pass library items such as photos, videos, audio, file or folder names, capture times or EXIF data to advertising or consent SDKs or ad requests.</p>
+<p>PDF and timestamp features on iOS and Android offer optional rewarded ads. You can use these features by choosing to continue without an ad, including when ads are unavailable or cannot be requested. On iOS, that option is also available if an ad is skipped or fails.</p>
+<p>On Android, the app updates consent information through UMP, displays any required forms, and checks whether ads can be requested before initializing and requesting ads through the advertising SDK. The ad privacy choices entry in the app's settings appears when UMP requires an entry point. You can review or change the available choices there. When the app goes into the background, it invalidates cached ads and checks consent information again when the process returns to the foreground. Consent messages and available choices vary by region and UMP availability.</p>
+<p>On iOS as well, the app updates UMP consent information, displays any required forms, and checks whether ads can be requested before initializing and requesting ads through the advertising SDK. The Google privacy choices entry in the app's settings appears depending on UMP availability. Review or change the available choices in the form provided. Contact the email below with questions about privacy choices or information handling.</p>
+<p>Android uses the default Google ad request path. Personalized ads may be served subject to UMP choices, device advertising identifier and privacy policies, and user choices; requests are not universally forced to non-personalized ads. On iOS, deny or withdraw permission in Settings → Privacy &amp; Security → Tracking. On Android, use system advertising privacy and advertising ID controls and the UMP choices offered in the app. Paths and choices vary by OS and region. Declining tracking or personalization does not prevent capture, storage, sharing, PDF or timestamp features; optional ads can be bypassed by continuing without an ad. Non-personalized or limited ads and information processing for ad delivery, measurement and fraud prevention may still occur after refusal. ATT does not replace regional UMP choices.</p>
+<p>Deleting app items does not also delete information already transmitted by SDKs. Processing and retention depend on the information type, purpose and Google's policies. Restrictions on personalization or identifiers do not stop all communication or delete previously transmitted information.</p>
+<ul><li><a href="https://developers.google.com/admob/ios/privacy/data-disclosure">Google Mobile Ads iOS data disclosure</a></li><li><a href="https://developers.google.com/admob/ios/privacy">Google UMP iOS privacy choices</a></li><li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads Android data disclosure</a></li><li><a href="https://developers.google.com/admob/android/privacy">Google UMP Android privacy choices</a></li><li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li><li><a href="https://policies.google.com/technologies/retention">Google data retention policy</a></li></ul>
+</section>
+<section>
+<h2>6. Support information and user requests</h2>
+<p>Operator and privacy contact: TwinLabs · <a href="mailto:hello@twinlabs.studio">hello@twinlabs.studio</a>.</p>
+<p>If you email us, we use the sender's email address, inquiry content and attachments you provide to review and respond to your inquiry. The app does not automatically attach originals or diagnostic files or send emails. Email delivery and storage are also subject to the email service's policies. Do not send unnecessary media, sensitive information or passwords.</p>
+<p>Send requests about access, correction, deletion, suspension of processing or withdrawal of consent to the address above. Delete on-device items directly in the library and change permissions in iOS or Android system settings. Because there are no accounts, an email address alone may not let us identify SDK records for a particular device. We will explain the minimum information needed to review a request and the scope we can handle.</p>
+</section>
+<section>
+<h2>7. Updates</h2>
+<p>When features or information handling change, we update this page and its revision date. See the <a href="support.html">support page</a> for usage help and how to contact us.</p>
+</section>
+</main>
+<footer><nav aria-label="Footer navigation"><a href="/">TwinLabs</a><a href="support.html">Support and contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="../privacy-policy.html" lang="ko" hreflang="ko">한국어</a><a href="mailto:hello@twinlabs.studio">hello@twinlabs.studio</a></nav><small>Operated by TwinLabs · © 2026 TwinLabs</small></footer>
+</body>
+</html>
