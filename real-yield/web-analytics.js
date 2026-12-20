@@ -44,8 +44,8 @@
         ad_user_data: "denied",
         ad_personalization: "denied",
       });
-      tag("js", new Date());
-      tag("config", id, {
+      // Apply limits before Google initializes its first hit and cookies.
+      tag("set", {
         send_page_view: false,
         page_location: location.origin + path,
         page_referrer: source(),
@@ -57,6 +57,7 @@
         cookie_expires: 15552000,
         cookie_flags: "SameSite=Lax;Secure",
       });
+      tag("js", new Date());
       const script = document.createElement("script");
       script.async = true;
       script.referrerPolicy = "no-referrer";
