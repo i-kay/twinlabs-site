@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'"
+    />
+    <title>월세 수익률·목표 매매가 무료 계산기 | Real Yield</title>
+    <meta
+      name="description"
+      content="매매가와 월세로 실투자금, 월·연 순현금흐름과 부동산 수익률을 계산하세요. 매매가 없이 목표 수익률 기준 매매가도 역산하는 무료 웹 계산기입니다."
+    />
+    <meta name="robots" content="index,follow" />
+    <link
+      rel="canonical"
+      href="https://twinlabs.studio/real-yield/calculator.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta
+      property="og:title"
+      content="월세 수익률·목표 매매가 계산기 | Real Yield"
+    />
+    <meta
+      property="og:description"
+      content="대출·보증금·비용까지 반영해 남는 돈을 확인하세요. 무료, 가입 없이, 입력 전송 없이 계산합니다."
+    />
+    <meta
+      property="og:url"
+      content="https://twinlabs.studio/real-yield/calculator.html"
+    />
+    <meta
+      property="og:image"
+      content="https://twinlabs.studio/real-yield/assets/social.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/real-yield/assets/icon.png" />
+    <link rel="stylesheet" href="/real-yield/style.css" />
+    <link rel="stylesheet" href="/real-yield/calculator.css" />
+    <script src="/real-yield/calculator-core.js" defer></script>
+    <script src="/real-yield/calculator.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Real Yield 무료 웹 계산기",
+        "url": "https://twinlabs.studio/real-yield/calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ko",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header class="site-header wrap">
+      <a class="brand" href="/real-yield/"
+        ><img
+          src="/real-yield/assets/icon.png"
+          width="36"
+          height="36"
+          alt=""
+        />Real Yield</a
+      >
+      <nav aria-label="주 메뉴">
+        <a href="/real-yield/">앱 소개</a
+        ><a href="/real-yield/support.html">지원</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <section class="calc-intro">
+        <p class="eyebrow">무료 웹 계산기 · 입력은 이 화면 안에서만</p>
+        <h1>이 월세, <em>얼마가 남을까요?</em></h1>
+        <p class="lead">
+          월세와 가격으로 시작하세요. 목표가 있다면,<br />그 수익률에 맞는
+          매매가부터 확인할 수 있습니다.
+        </p>
+        <p class="micro">회원가입·광고 없음 · 입력값 저장·전송 없음</p>
+      </section>
+      <div class="calc-layout">
+        <form id="calculator" novalidate>
+          <noscript
+            ><p>
+              계산하려면 브라우저의 JavaScript를 켜 주세요. 입력은 서버에
+              전송하지 않습니다.
+            </p></noscript
+          >
+          <fieldset class="modes">
+            <legend>계산 방식</legend>
+            <label
+              ><input type="radio" name="mode" value="forward" checked /> 수익률
+              계산</label
+            >
+            <label
+              ><input type="radio" name="mode" value="target" /> 목표 매매가
+              역산</label
+            >
+          </fieldset>
+          <div class="form-body">
+            <h2>먼저, 임대 조건</h2>
+            <p id="money-help" class="micro">
+              금액은 원 단위 정수로 입력하세요. 세 자리 구분 쉼표도 사용할 수
+              있습니다.
+            </p>
+            <div class="fields">
+              <div id="price-field">
+                <label for="price">매매가 <span>원 · 필수</span></label
+                ><input
+                  type="text"
+                  maxlength="24"
+                  autocomplete="off"
+                  id="price"
+                  name="price"
+                  inputmode="numeric"
+                  placeholder="예: 200,000,000"
+                  aria-describedby="money-help limits price-amount"
+                />
+                <p
+                  id="price-amount"
+                  class="money-preview"
+                  aria-live="polite"
+                  aria-atomic="true"
+                ></p>
+              </div>
+              <div>
+                <label for="rent">월세 <span>원 · 필수</span></label
+                ><input
+                  type="text"
+                  maxlength="24"
+                  autocomplete="off"
+                  id="rent"
+                  name="rent"
+                  inputmode="numeric"
+                  placeholder="예: 1,000,000"
+                  aria-describedby="money-help limits rent-amount"
+                />
+                <p
+                  id="rent-amount"
+                  class="money-preview"
+                  aria-live="polite"
+                  aria-atomic="true"
+                ></p>
+              </div>
+              <div id="target-field" hidden>
+                <label for="target">목표 연 수익률 <span>% · 필수</span></label
+                ><input
+                  type="text"
+                  maxlength="24"
+                  autocomplete="off"
+                  id="target"
+                  name="target"
+                  inputmode="decimal"
+                  placeholder="예: 6"
+                  aria-describedby="target-help"
+                />
+                <p id="target-help" class="micro">
+                  0% 초과~1,000%, 소수 넷째 자리까지
+                </p>
+              </div>
+            </div>
+            <details class="extra">
+              <summary>추가 조건 <span>보증금·대출·연비용·공실</span></summary>
+              <p class="micro">
+                선택 입력은 공란이면 0입니다. 비용은 소유자 부담분만 입력하세요.
+              </p>
+              <div class="fields">
+                <div>
+                  <label for="deposit">보증금 <span>원</span></label
+                  ><input
+                    type="text"
+                    maxlength="24"
+                    autocomplete="off"
+                    id="deposit"
+                    name="deposit"
+                    inputmode="numeric"
+                    placeholder="0"
+                    aria-describedby="money-help limits deposit-amount"
+                  />
+                  <p
+                    id="deposit-amount"
+                    class="money-preview"
+                    aria-live="polite"
+                    aria-atomic="true"
+                  ></p>
+                </div>
+                <div>
+                  <label for="loan">대출금 <span>원</span></label
+                  ><input
+                    type="text"
+                    maxlength="24"
+                    autocomplete="off"
+                    id="loan"
+                    name="loan"
+                    inputmode="numeric"
+                    placeholder="0"
+                    aria-describedby="money-help limits loan-amount"
+                  />
+                  <p
+                    id="loan-amount"
+                    class="money-preview"
+                    aria-live="polite"
+                    aria-atomic="true"
+                  ></p>
+                </div>
+                <div>
+                  <label for="rate">연 대출 금리 <span>%</span></label
+                  ><input
+                    type="text"
+                    maxlength="24"
+                    autocomplete="off"
+                    id="rate"
+                    name="rate"
+                    inputmode="decimal"
+                    placeholder="0"
+                    aria-describedby="rate-help"
+                  />
+                  <p id="rate-help" class="micro">0~100%, 소수 넷째 자리까지</p>
+                </div>
+                <div>
+                  <label for="cost">소유자 부담 연비용 <span>원</span></label
+                  ><input
+                    type="text"
+                    maxlength="24"
+                    autocomplete="off"
+                    id="cost"
+                    name="cost"
+                    inputmode="numeric"
+                    placeholder="0"
+                    aria-describedby="cost-help limits cost-amount"
+                  />
+                  <p
+                    id="cost-amount"
+                    class="money-preview"
+                    aria-live="polite"
+                    aria-atomic="true"
+                  ></p>
+                  <p id="cost-help" class="micro">
+                    관리·수선·세금 등 직접 합산. 대출 이자와 공실 손실은 중복
+                    입력하지 마세요.
+                  </p>
+                </div>
+                <div>
+                  <label for="vacancy">연 공실 <span>개월</span></label
+                  ><input
+                    type="text"
+                    maxlength="24"
+                    autocomplete="off"
+                    id="vacancy"
+                    name="vacancy"
+                    inputmode="numeric"
+                    placeholder="0"
+                    aria-describedby="vacancy-help"
+                  />
+                  <p id="vacancy-help" class="micro">
+                    0~12 정수. 월세 수입만 줄이며 연 이자·비용은 그대로입니다.
+                  </p>
+                </div>
+                <div>
+                  <label for="type">매물 유형 <span>선택</span></label
+                  ><select id="type" name="type">
+                    <option value="">선택 안 함</option>
+                    <option>오피스텔</option>
+                    <option>상가</option>
+                    <option>아파트</option>
+                    <option>빌라</option>
+                    <option>기타</option>
+                  </select>
+                  <p class="micro">유형은 계산에 영향을 주지 않습니다.</p>
+                </div>
+              </div>
+            </details>
+            <p id="limits" class="micro">
+              금액별 0~10조 원, 정수 원 단위. 월세 0원도 계산할 수 있습니다.
+            </p>
+            <p id="error" role="alert" tabindex="-1"></p>
+            <div class="actions">
+              <button type="submit" class="button" disabled>
+                결과 확인하기</button
+              ><button type="reset" class="reset">초기화</button>
+            </div>
+          </div>
+        </form>
+        <div class="result-column">
+          <section
+            id="result"
+            class="result-card"
+            tabindex="-1"
+            aria-labelledby="result-title"
+            hidden
+          >
+            <p class="eyebrow">입력한 조건 기준</p>
+            <h2 id="result-title">계산 결과</h2>
+            <p id="primary-result" class="primary-result"></p>
+            <p id="rounding" class="micro" hidden>
+              원 미만 내림한 상한입니다. 대출금·보증금은 고정하며, 추천 매수가나
+              보장 수익이 아닙니다.
+            </p>
+            <dl>
+              <div>
+                <dt>실투자금 (자기자본)</dt>
+                <dd id="equity"></dd>
+              </div>
+              <div>
+                <dt>월 순현금흐름 (연 ÷ 12)</dt>
+                <dd id="monthly"></dd>
+              </div>
+              <div>
+                <dt>연 순현금흐름</dt>
+                <dd id="annual"></dd>
+              </div>
+              <div>
+                <dt>연 순수익률</dt>
+                <dd id="yield"></dd>
+              </div>
+            </dl>
+            <p class="micro">
+              현금흐름은 원 미만, 수익률은 소수 둘째 자리까지 반올림 표시합니다.
+              수정하면 이전 결과는 지워집니다.
+            </p>
+            <aside class="app-invite" aria-label="앱에서 계속하기">
+              <h3>앱에서 매물 저장하고 비교하기</h3>
+              <p>
+                검토할 조건을 이름과 메모로 남겨 보세요. 웹 입력값은 앱으로 자동
+                이전되지 않으므로 직접 입력해 주세요.
+              </p>
+              <div class="downloads">
+                <a
+                  class="button"
+                  href="https://apps.apple.com/kr/app/id6759360893"
+                  ><span>iOS 다운로드</span
+                  ><span class="store-name">App Store ↗</span></a
+                ><a
+                  class="button secondary"
+                  href="https://play.google.com/store/apps/details?id=studio.twinlabs.realyield"
+                  ><span>Android 다운로드</span
+                  ><span class="store-name">Google Play ↗</span></a
+                >
+              </div>
+            </aside>
+          </section>
+          <aside class="assumptions" aria-label="계산 기준과 한계">
+            <p class="eyebrow">계산의 기준</p>
+            <h2>월세보다 중요한,<br />남는 돈의 구조.</h2>
+            <p>
+              연 순현금흐름 = 월세 × (12 − 공실 개월) − 대출금 × 연 금리 ÷ 100 −
+              소유자 부담 연비용
+            </p>
+            <p>
+              실투자금 = 매매가 − 대출금 − 보증금<br />연 순수익률 = 연
+              순현금흐름 ÷ 실투자금 × 100
+            </p>
+            <p>
+              목표 기준 매매가 = 보증금 + 대출금 + 연 순현금흐름 × 100 ÷ 목표
+              수익률
+            </p>
+            <p class="micro">
+              대출 원금 상환, 취득·매도 비용, 시세 변동은 포함하지 않습니다.
+              세금·수선비 등은 직접 입력한 연비용만 반영합니다. 공실은 입력한
+              개월만 반영합니다. 결과는 투자 판단의 참고값입니다.
+              <a href="/real-yield/disclaimer.html">계산 한계와 면책 안내</a>
+            </p>
+          </aside>
+        </div>
+      </div>
+      <section class="section narrow examples">
+        <p class="eyebrow">숫자로 먼저 살펴보기</p>
+        <h2>같은 월세, 다른 조건.</h2>
+        <p>모두 가상 예시입니다. 버튼을 누르면 입력을 예시로 바꿉니다.</p>
+        <div class="example-buttons">
+          <button type="button" data-example="simple">
+            월세 100만 · 매매가 2억<br /><span
+              >추가 조건 없음 → 연 6%</span
+            ></button
+          ><button type="button" data-example="conditions">
+            월세 100만 · 매매가 2억4천만<br /><span
+              >보증금 2천만, 대출 1억, 금리 4%, 연비용 80만 → 연 6%</span
+            >
+          </button>
+        </div>
+        <p class="micro">
+          오피스텔·상가·아파트·빌라·기타 모두 같은 공식입니다. 유형별 평균
+          월세를 가정하지 않으므로 실제 검토 중인 월세와 소유자 부담 비용을
+          입력하세요.
+        </p>
+        <details>
+          <summary>유형별 월세 예시로 시작하기</summary>
+          <p>
+            추가 조건이 없는 가상 예시이며 시장 평균이나 권장 가격이 아닙니다.
+            모두 연 6%입니다.
+          </p>
+          <div class="example-buttons">
+            <button
+              type="button"
+              data-example="type"
+              data-type="오피스텔"
+              data-rent="500000"
+              data-price="100000000"
+            >
+              오피스텔 <span>1억 원 · 월세 50만 원</span>
+            </button>
+            <button
+              type="button"
+              data-example="type"
+              data-type="상가"
+              data-rent="1500000"
+              data-price="300000000"
+            >
+              상가 <span>3억 원 · 월세 150만 원</span>
+            </button>
+            <button
+              type="button"
+              data-example="type"
+              data-type="아파트"
+              data-rent="1000000"
+              data-price="200000000"
+            >
+              아파트 <span>2억 원 · 월세 100만 원</span>
+            </button>
+            <button
+              type="button"
+              data-example="type"
+              data-type="빌라"
+              data-rent="600000"
+              data-price="120000000"
+            >
+              빌라 <span>1억2천만 원 · 월세 60만 원</span>
+            </button>
+            <button
+              type="button"
+              data-example="type"
+              data-type="기타"
+              data-rent="800000"
+              data-price="160000000"
+            >
+              기타 <span>1억6천만 원 · 월세 80만 원</span>
+            </button>
+          </div>
+        </details>
+      </section>
+      <section class="section narrow faq">
+        <h2>계산 전에 궁금한 점</h2>
+        <details>
+          <summary>매매가를 몰라도 계산할 수 있나요?</summary>
+          <p>
+            목표 매매가 역산을 선택하고 월세와 양수 목표 수익률을 입력하세요.
+            보증금과 대출금을 고정하고 연 순현금흐름으로 목표 기준 매매가를
+            구합니다. 현금흐름이 0원 이하이면 양수 목표를 달성할 수 없습니다.
+          </p>
+        </details>
+        <details>
+          <summary>보증금은 왜 실투자금에서 빼나요?</summary>
+          <p>
+            매매가에서 대출금과 보증금을 뺀 금액을 투입 자기자본으로 봅니다.
+            보증금 반환 의무는 별도로 검토해야 합니다. 자기자본이 0원 이하이면
+            정방향 수익률을 계산하지 않습니다.
+          </p>
+        </details>
+        <details>
+          <summary>입력한 숫자는 저장되나요?</summary>
+          <p>
+            서버 전송, URL 기록, 분석·광고 수집이나 기기 저장을 하지 않습니다.
+            새로고침하면 입력이 사라집니다. 앱에서도 조건을 직접 입력해야
+            합니다.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <a class="brand" href="/">TwinLabs</a>
+      <nav aria-label="하단 메뉴">
+        <a href="/real-yield/">앱 소개</a
+        ><a href="/real-yield/support.html">지원·문의</a
+        ><a href="/real-yield/privacy-policy.html">개인정보처리방침</a
+        ><a href="/real-yield/disclaimer.html">면책 안내</a>
+      </nav>
+      <small>운영: TwinLabs · © 2026 TwinLabs</small>
+    </footer>
+  </body>
+</html>

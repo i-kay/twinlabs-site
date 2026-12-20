@@ -1,0 +1,306 @@
+html {
+  scroll-behavior: auto;
+}
+.calc-intro {
+  padding: 60px 0 40px;
+}
+.calc-intro h1 {
+  font-size: clamp(32px, 4vw, 50px);
+}
+.calc-layout {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+form {
+  border: 1px solid #ddd9e7;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 24px;
+  background: #eeebf5;
+}
+.modes legend {
+  float: left;
+  width: 100%;
+  padding: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #61518e;
+}
+.modes label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: 15px;
+}
+.modes input {
+  accent-color: #6852a3;
+  width: 18px;
+  height: 18px;
+}
+.form-body {
+  padding: 28px;
+}
+.form-body h2 {
+  font-size: 23px;
+  margin-bottom: 16px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+  margin: 20px 0;
+}
+.fields > div {
+  min-width: 0;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+}
+label span {
+  color: #626878;
+  font-size: 11px;
+  font-weight: 400;
+}
+.fields input,
+select {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  margin-top: 8px;
+  border: 1px solid #b2b4c0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fcfcfa;
+  color: #202738;
+  font: inherit;
+  font-size: 16px;
+}
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #6852a3;
+  outline-offset: 3px;
+}
+.fields .micro {
+  margin: 6px 0 0;
+}
+.money-preview {
+  min-height: 1.75em;
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: #504096;
+}
+.extra summary {
+  font-size: 15px;
+}
+.extra summary span {
+  display: block;
+  color: #626878;
+  font-size: 12px;
+  font-weight: 400;
+}
+.extra {
+  border-top: 1px solid #e3e3e8;
+  margin: 24px 0;
+}
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+.actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.actions .button {
+  font-size: 16px;
+  min-width: 0;
+  flex: 1;
+  padding: 14px;
+}
+.reset {
+  border: 0;
+  background: transparent;
+  color: #504096;
+  padding: 14px 6px;
+  font-size: 14px;
+}
+#error {
+  color: #a02032;
+  font-size: 14px;
+}
+#error:empty {
+  margin: 0;
+}
+.result-card {
+  background: #eeebf5;
+  border: 1px solid #d9d0e9;
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+.result-card h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.primary-result {
+  color: #504096;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+dl {
+  margin: 24px 0;
+}
+dl div {
+  border-top: 1px solid #d8d2e4;
+  padding: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+dt {
+  font-size: 13px;
+}
+dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.app-invite {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 24px;
+}
+.app-invite h3 {
+  font-size: 18px;
+  margin-top: 0;
+}
+.app-invite p {
+  font-size: 13px;
+  color: #565e6c;
+}
+.app-invite .downloads {
+  margin-bottom: 0;
+}
+.app-invite .button {
+  min-width: 0;
+  flex: 1;
+  font-size: 15px;
+  padding: 10px;
+}
+.store-name {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .app-invite .downloads {
+    flex-direction: column;
+  }
+}
+.assumptions {
+  padding: 28px;
+  border: 1px solid #e0e1db;
+  border-radius: 20px;
+  background: #f0f1ec;
+}
+.assumptions h2 {
+  font-size: 28px;
+}
+.assumptions p:not(.eyebrow):not(.micro) {
+  font-size: 14px;
+}
+.examples,
+.faq {
+  margin-inline: auto;
+}
+.examples {
+  padding-bottom: 0;
+}
+.example-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0 16px;
+}
+.example-buttons button {
+  background: white;
+  border: 1px solid #c7c0d8;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  color: #202738;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.7;
+}
+.example-buttons span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #565e6c;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  .calc-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .calc-intro {
+    padding-top: 36px;
+  }
+  .form-body,
+  .result-card,
+  .assumptions {
+    padding: 24px;
+  }
+  .modes {
+    padding: 16px 24px;
+  }
+  .example-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .form-body,
+  .result-card,
+  .assumptions {
+    padding: 20px;
+  }
+  .modes {
+    padding: 16px 20px;
+  }
+  .modes label {
+    font-size: 14px;
+  }
+  .app-invite {
+    padding: 16px;
+  }
+}
