@@ -41,6 +41,8 @@
     <link rel="stylesheet" href="/real-yield/calculator.css" />
     <script src="/real-yield/calculator-core.js" defer></script>
     <script src="/real-yield/calculator.js" defer></script>
+    <link rel="stylesheet" href="/real-yield/web-analytics.css" />
+    <script src="/real-yield/web-analytics.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -70,6 +72,18 @@
         ><a href="/real-yield/support.html">지원</a>
       </nav>
     </header>
+    <section id="web-analytics" class="wrap" aria-label="웹 이용 분석 선택" tabindex="-1" hidden>
+      <p>
+        <strong>웹 이용 분석을 허용하시겠어요?</strong>
+        Google Analytics 쿠키로 방문 경로, 계산 방식과 완료 여부, 스토어 이동을 집계해요.
+        입력값과 결과는 보내지 않아요. 거절해도 모든 기능을 쓸 수 있어요.
+        <a href="/real-yield/privacy-policy.html#web-analytics-info">자세히</a>
+      </p>
+      <div>
+        <button type="button" data-choice="no">거절</button>
+        <button type="button" data-choice="yes">허용</button>
+      </div>
+    </section>
     <main id="main" class="wrap">
       <section class="calc-intro">
         <p class="eyebrow">무료 웹 계산기 · 입력은 이 화면 안에서만</p>
@@ -461,7 +475,8 @@
         <details>
           <summary>입력한 숫자는 저장되나요?</summary>
           <p>
-            서버 전송, URL 기록, 분석·광고 수집이나 기기 저장을 하지 않습니다.
+            입력한 숫자와 계산 결과를 서버나 분석 도구에 보내거나 URL과 기기에 저장하지 않습니다.
+            웹 분석을 허용하면 계산 방식과 시작·완료 여부만 계산 통계에 반영합니다.
             새로고침하면 입력이 사라집니다. 앱에서도 조건을 직접 입력해야
             합니다.
           </p>
@@ -477,6 +492,7 @@
         ><a href="/real-yield/disclaimer.html">면책 안내</a>
       </nav>
       <small>운영: TwinLabs · © 2026 TwinLabs</small>
+      <button type="button" id="web-analytics-settings" aria-controls="web-analytics" hidden>웹 분석 설정</button>
     </footer>
   </body>
 </html>

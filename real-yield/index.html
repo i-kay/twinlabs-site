@@ -49,6 +49,8 @@
     <meta name="twitter:url" content="https://twinlabs.studio/real-yield/" />
     <link rel="icon" href="/real-yield/assets/icon.png" />
     <link rel="stylesheet" href="/real-yield/style.css" />
+    <link rel="stylesheet" href="/real-yield/web-analytics.css" />
+    <script src="/real-yield/web-analytics.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -104,6 +106,18 @@
         ><a href="/real-yield/support.html">지원</a>
       </nav>
     </header>
+    <section id="web-analytics" class="wrap" aria-label="웹 이용 분석 선택" tabindex="-1" hidden>
+      <p>
+        <strong>웹 이용 분석을 허용하시겠어요?</strong>
+        Google Analytics 쿠키로 방문 경로, 계산 방식과 완료 여부, 스토어 이동을 집계해요.
+        입력값과 결과는 보내지 않아요. 거절해도 모든 기능을 쓸 수 있어요.
+        <a href="/real-yield/privacy-policy.html#web-analytics-info">자세히</a>
+      </p>
+      <div>
+        <button type="button" data-choice="no">거절</button>
+        <button type="button" data-choice="yes">허용</button>
+      </div>
+    </section>
     <main id="main">
       <section class="hero wrap">
         <div class="hero-copy">
@@ -346,6 +360,7 @@
         ><a href="mailto:hello@twinlabs.studio">hello@twinlabs.studio</a>
       </nav>
       <small>운영: TwinLabs · © 2026 TwinLabs</small>
+      <button type="button" id="web-analytics-settings" aria-controls="web-analytics" hidden>웹 분석 설정</button>
     </footer>
   </body>
 </html>

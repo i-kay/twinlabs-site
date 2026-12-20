@@ -57,6 +57,7 @@
       document.querySelector("#yield").textContent = format(value.yield) + "%";
       result.hidden = false;
       result.focus();
+      form.dispatchEvent(new Event("ry:calculated"));
     } catch (e) {
       error.textContent = e.message;
       error.focus();

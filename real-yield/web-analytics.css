@@ -1,0 +1,66 @@
+#web-analytics:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 16px;
+  padding: 12px 18px;
+  border: 1px solid #e2def1;
+  border-radius: 16px;
+  background: #f6f4fc;
+  color: #3e3855;
+  font-size: 14px;
+  line-height: 1.55;
+}
+#web-analytics p {
+  flex: 1 1 450px;
+  margin: 0;
+}
+#web-analytics strong {
+  display: block;
+  font-size: 15px;
+  color: #302652;
+  margin-bottom: 2px;
+}
+#web-analytics div {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 170px;
+  justify-content: end;
+}
+#web-analytics button,
+#web-analytics-settings {
+  font: inherit;
+  color: #504096;
+  cursor: pointer;
+  min-height: 44px;
+}
+#web-analytics button {
+  flex: 1;
+  max-width: 108px;
+  background: white;
+  border: 1px solid #a99bd3;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-weight: 650;
+}
+#web-analytics button:hover {
+  background: #e9e4fa;
+}
+#web-analytics-settings {
+  padding: 0;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#web-analytics :focus-visible,
+#web-analytics-settings:focus-visible {
+  outline: 3px solid #6850ac;
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  #web-analytics button {
+    max-width: none;
+  }
+}
