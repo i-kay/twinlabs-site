@@ -7,10 +7,10 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https://www.googletagmanager.com/gtag/js; style-src 'self'; img-src 'self' https://*.google-analytics.com; connect-src https://*.google-analytics.com https://*.analytics.google.com; form-action 'none'; base-uri 'self'; object-src 'none'"
     />
-    <title>월세 수익률·목표 매매가 무료 계산기 | Real Yield</title>
+    <title>부동산 수익률 계산기 - 월세 수익률·목표 매매가 계산 | Real Yield</title>
     <meta
       name="description"
-      content="매매가와 월세로 실투자금, 월·연 순현금흐름과 부동산 수익률을 계산하세요. 매매가 없이 목표 수익률 기준 매매가도 역산하는 무료 웹 계산기입니다."
+      content="오피스텔, 상가, 아파트의 월세 수익률을 무료로 계산하세요. 보증금, 대출 이자, 공실, 연비용을 반영한 순현금흐름과 목표 수익률에 맞는 매매가를 확인할 수 있습니다."
     />
     <meta name="robots" content="index,follow" />
     <link
@@ -21,11 +21,11 @@
     <meta property="og:locale" content="ko_KR" />
     <meta
       property="og:title"
-      content="월세 수익률·목표 매매가 계산기 | Real Yield"
+      content="부동산 수익률 계산기 - 월세 수익률·목표 매매가 계산 | Real Yield"
     />
     <meta
       property="og:description"
-      content="대출·보증금·비용까지 반영해 남는 돈을 확인하세요. 무료, 가입 없이, 입력 전송 없이 계산합니다."
+      content="오피스텔, 상가, 아파트의 월세 수익률을 무료로 계산하세요. 보증금, 대출 이자, 공실, 연비용을 반영한 순현금흐름과 목표 수익률에 맞는 매매가를 확인할 수 있습니다."
     />
     <meta
       property="og:url"
@@ -36,6 +36,10 @@
       content="https://twinlabs.studio/real-yield/assets/social.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="부동산 수익률 계산기 - 월세 수익률·목표 매매가 계산 | Real Yield"
+    />
     <link rel="icon" href="/real-yield/assets/icon.png" />
     <link rel="stylesheet" href="/real-yield/style.css" />
     <link rel="stylesheet" href="/real-yield/calculator.css" />
@@ -47,7 +51,9 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Real Yield 무료 웹 계산기",
+        "name": "부동산 수익률 계산기",
+        "alternateName": "Real Yield",
+        "description": "오피스텔, 상가, 아파트의 월세 수익률을 무료로 계산하세요. 보증금, 대출 이자, 공실, 연비용을 반영한 순현금흐름과 목표 수익률에 맞는 매매가를 확인할 수 있습니다.",
         "url": "https://twinlabs.studio/real-yield/calculator.html",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Web",
@@ -87,10 +93,11 @@
     <main id="main" class="wrap">
       <section class="calc-intro">
         <p class="eyebrow">무료 웹 계산기 · 입력은 이 화면 안에서만</p>
-        <h1>이 월세, <em>얼마가 남을까요?</em></h1>
+        <h1>부동산 수익률 계산기</h1>
+        <p class="calc-subtitle">이 월세, 얼마가 남을까요?</p>
         <p class="lead">
-          월세와 가격으로 시작하세요. 목표가 있다면,<br />그 수익률에 맞는
-          매매가부터 확인할 수 있습니다.
+          매매가와 월세로 수익률을 계산하세요. 목표 수익률을 입력하면
+          그에 맞는 매매가도 확인할 수 있어요.
         </p>
         <p class="micro">회원가입·광고 없음 · 입력값 저장·전송 없음</p>
       </section>
@@ -384,55 +391,99 @@
         <h2>같은 월세, 다른 조건.</h2>
         <p>모두 가상 예시입니다. 버튼을 누르면 입력을 예시로 바꿉니다.</p>
         <div class="example-buttons">
-          <button type="button" data-example="simple">
+          <button
+            type="button"
+            data-example="simple"
+            data-price="200000000"
+            data-rent="1000000"
+          >
             월세 100만 · 매매가 2억<br /><span
               >추가 조건 없음 → 연 6%</span
             ></button
-          ><button type="button" data-example="conditions">
+          ><button
+            type="button"
+            data-example="conditions"
+            data-price="240000000"
+            data-rent="1000000"
+            data-deposit="20000000"
+            data-loan="100000000"
+            data-rate="4"
+            data-cost="800000"
+          >
             월세 100만 · 매매가 2억4천만<br /><span
               >보증금 2천만, 대출 1억, 금리 4%, 연비용 80만 → 연 6%</span
             >
           </button>
         </div>
+        <h3>매물별 월세 수익률 계산 예시</h3>
+        <p>
+          보증금과 대출금을 뺀 실투자금에 비해 1년 동안 얼마가 남을까요?
+          아래 예시를 누르면 계산기에 해당 조건이 입력됩니다.
+        </p>
+        <div class="example-buttons property-examples">
+          <button
+            type="button"
+            data-example="type"
+            data-type="오피스텔"
+            data-price="100000000"
+            data-rent="500000"
+            data-deposit="10000000"
+            data-cost="600000"
+          >
+            오피스텔
+            <span>매매가 1억 원 · 월세 50만 원</span>
+            <span>보증금 1,000만 원, 연비용 60만 원</span>
+            <strong>연 6%</strong>
+            <span>연 540만 원 ÷ 실투자금 9,000만 원</span>
+            <span class="load-example">조건 불러오기 ↑</span>
+          </button>
+          <button
+            type="button"
+            data-example="type"
+            data-type="상가"
+            data-target="5.5"
+            data-price="300000000"
+            data-rent="1500000"
+            data-deposit="30000000"
+            data-vacancy="1"
+            data-cost="1650000"
+          >
+            상가
+            <span>매매가 3억 원 · 월세 150만 원</span>
+            <span>보증금 3,000만 원, 공실 1개월, 연비용 165만 원</span>
+            <strong>연 5.5%</strong>
+            <span>연 1,485만 원 ÷ 실투자금 2억 7,000만 원</span>
+            <span class="load-example">조건 불러오기 ↑</span>
+          </button>
+          <button
+            type="button"
+            data-example="type"
+            data-type="아파트"
+            data-target="4"
+            data-price="300000000"
+            data-rent="1000000"
+            data-deposit="20000000"
+            data-loan="100000000"
+            data-rate="4"
+            data-cost="800000"
+          >
+            아파트
+            <span>매매가 3억 원 · 월세 100만 원</span>
+            <span>보증금 2,000만 원, 대출 1억 원(연 4%), 연비용 80만 원</span>
+            <strong>연 4%</strong>
+            <span>연 720만 원 ÷ 실투자금 1억 8,000만 원</span>
+            <span class="load-example">조건 불러오기 ↑</span>
+          </button>
+        </div>
         <p class="micro">
-          오피스텔·상가·아파트·빌라·기타 모두 같은 공식입니다. 유형별 평균
-          월세를 가정하지 않으므로 실제 검토 중인 월세와 소유자 부담 비용을
-          입력하세요.
+          모든 유형에 같은 임대 수익률 공식을 적용합니다. 위 예시는 가상의
+          조건이며, 표시하지 않은 비용과 공실은 0으로 가정했습니다.
+          실제 매물을 비교할 때는 해당 매물의 임대 조건을 입력하세요.
         </p>
         <details>
-          <summary>유형별 월세 예시로 시작하기</summary>
-          <p>
-            추가 조건이 없는 가상 예시이며 시장 평균이나 권장 가격이 아닙니다.
-            모두 연 6%입니다.
-          </p>
+          <summary>빌라와 기타 매물 예시 더 보기</summary>
+          <p>추가 조건 없이 월세와 매매가만으로 계산하면 모두 연 6%입니다.</p>
           <div class="example-buttons">
-            <button
-              type="button"
-              data-example="type"
-              data-type="오피스텔"
-              data-rent="500000"
-              data-price="100000000"
-            >
-              오피스텔 <span>1억 원 · 월세 50만 원</span>
-            </button>
-            <button
-              type="button"
-              data-example="type"
-              data-type="상가"
-              data-rent="1500000"
-              data-price="300000000"
-            >
-              상가 <span>3억 원 · 월세 150만 원</span>
-            </button>
-            <button
-              type="button"
-              data-example="type"
-              data-type="아파트"
-              data-rent="1000000"
-              data-price="200000000"
-            >
-              아파트 <span>2억 원 · 월세 100만 원</span>
-            </button>
             <button
               type="button"
               data-example="type"

@@ -66,21 +66,16 @@
   document.querySelectorAll("[data-example]").forEach((button) =>
     button.addEventListener("click", () => {
       form.reset();
-      const extra = button.dataset.example === "conditions";
-      for (const [key, value] of Object.entries({
-        rent: button.dataset.rent || "1000000",
-        price: button.dataset.price || (extra ? "240000000" : "200000000"),
-        deposit: extra ? "20000000" : "",
-        loan: extra ? "100000000" : "",
-        rate: extra ? "4" : "",
-        cost: extra ? "800000" : "",
-        target: "6",
-        type: button.dataset.type || "",
-      }))
-        form.elements[key].value = value;
-      form.querySelector("details").open = extra;
+      const fields = button.dataset;
+      for (const key of [...moneyFields, "rate", "vacancy", "type"]) {
+        form.elements[key].value = fields[key] || "";
+      }
+      form.elements.target.value = fields.target || "6";
+      form.querySelector("details").open = fields.example !== "simple";
       updateMoneyPreviews();
       modeChanged();
+      form.querySelector('input[name="mode"]:checked').focus({ preventScroll: true });
+      form.scrollIntoView({ block: "start" });
     }),
   );
   form.querySelector('button[type="submit"]').disabled = false;
