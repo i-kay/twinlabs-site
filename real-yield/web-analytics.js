@@ -11,6 +11,41 @@
   let enabled = false;
   let initialized = false;
   const started = new Set();
+  // Only tag the two known store destinations. Never propagate incoming UTMs.
+  const campaign = form ? "ry_web_calc" : "ry_web_intro";
+  const utm = new URLSearchParams({
+    utm_source: "twinlabs_web",
+    utm_medium: "referral",
+    utm_campaign: campaign,
+  });
+  const storeLinks = [];
+  for (const link of document.querySelectorAll(".downloads a[href]")) {
+    const original = link.href;
+    const tagged = new URL(original);
+    let eventName;
+    if (original === "https://apps.apple.com/kr/app/id6759360893") {
+      tagged.search = new URLSearchParams({
+        pt: "127521610",
+        ct: campaign,
+        mt: "8",
+      });
+      eventName = "ry_app_store_click";
+    } else if (
+      original ===
+      "https://play.google.com/store/apps/details?id=studio.twinlabs.realyield"
+    ) {
+      // Play listing reports use the outer UTMs, install referrer uses the nested copy.
+      tagged.searchParams.set("referrer", utm.toString());
+      for (const [key, value] of utm) tagged.searchParams.set(key, value);
+      eventName = "ry_play_store_click";
+    } else {
+      continue;
+    }
+    storeLinks.push({ link, original, tagged: tagged.href });
+    link.addEventListener("click", () => {
+      if (link.href === tagged.href) send(eventName);
+    });
+  }
 
   // Never pass form data, query strings, URL fragments or referring paths to GA.
   function source() {
@@ -91,13 +126,22 @@
     settings.setAttribute("aria-expanded", String(!decided));
     if (choice === "yes") allow();
     else if (enabled || choice === "no") stop();
+    for (const { link, original, tagged } of storeLinks) {
+      link.href = enabled ? tagged : original;
+    }
   }
 
   // The calculator also works if browser storage, JavaScript tags or cookies are blocked.
-  let saved;
-  try {
-    saved = localStorage.getItem(preference);
-  } catch {}
+  function restoreChoice() {
+    let saved;
+    try {
+      saved = localStorage.getItem(preference);
+    } catch {}
+    apply(saved);
+  }
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restoreChoice();
+  });
   settings.hidden = false;
   settings.addEventListener("click", () => {
     panel.hidden = false;
@@ -133,16 +177,5 @@
     );
   }
 
-  const stores = new Map([
-    ["https://apps.apple.com/kr/app/id6759360893", "ry_app_store_click"],
-    [
-      "https://play.google.com/store/apps/details?id=studio.twinlabs.realyield",
-      "ry_play_store_click",
-    ],
-  ]);
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
-    if (link && stores.has(link.href)) send(stores.get(link.href));
-  });
-  apply(saved);
+  restoreChoice();
 })();
